@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Basic JS Programs</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        text-align: center;
+        background-color: #033366;
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }
+
+    h2 {
+        color: #111;
+    }
+
+    .grid-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 20px;
+        justify-items: center;
+    }
+
+    input {
+        padding: 10px;
+        margin: 10px;
+        width: 200px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    .card {
+        background-color: #fff;
+        padding: 20px;
+        margin: 10px;
+        width: 300px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    button {
+        padding: 10px 20px;
+        background-color: #007BFF;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #0056b3;
+    }
+
+    /* 📱 Mobile View */
+    @media (max-width: 600px) {
+
+        body {
+            margin: 10px;
+        }
+
+        .grid-container {
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .card {
+            width: 100%;
+            padding: 15px;
+            margin: 5px 0;
+        }
+
+        input {
+            width: 90%;
+            font-size: 14px;
+        }
+
+        button {
+            width: 95%;
+            font-size: 14px;
+            padding: 8px;
+        }
+
+        h2 {
+            font-size: 18px;
+        }
+
+        p {
+            font-size: 14px;
+            word-wrap: break-word;
+        }
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="grid-container">
+
+    <div class="card">
+        <h2>1️⃣ Bus Ticket Counter</h2>
+        <input type="number" id="passengers" placeholder="Enter number of passengers">
+        <button onclick="busCounter()">Generate Tokens</button>
+        <p id="busOutput"></p>
+    </div>
+
+    <div class="card">
+        <h2>2️⃣ Shop Discount Calculator</h2>
+        <input type="number" id="bill" placeholder="Enter bill amount">
+        <button onclick="calculateDiscount()">Calculate</button>
+        <p id="discountOutput"></p>
+    </div>
+
+    <div class="card">
+        <h2>3️⃣ School Attendance</h2>
+        <input type="text" id="attendance" placeholder="Enter P/A record">
+        <button onclick="checkAttendance()">Check</button>
+        <p id="attendanceOutput"></p>
+    </div>
+
+    <div class="card">
+        <h2>4️⃣ Village Water Tank</h2>
+        <input type="number" id="capacity" placeholder="Tank capacity">
+        <input type="number" id="dailyUsage" placeholder="Daily usage">
+        <button onclick="waterTank()">Calculate</button>
+        <p id="waterOutput"></p>
+    </div>
+
+    <div class="card">
+        <h2>5️⃣ Multiplication Game</h2>
+        <input type="number" id="number" placeholder="Enter number">
+        <button onclick="multiplication()">Show Table</button>
+        <p id="multiOutput"></p>
+    </div>
+
+</div>
+
+<script>
+
+function busCounter() {
+    let n = parseInt(document.getElementById("passengers").value);
+    let output = "";
+    for (let i = 1; i <= n; i++) {
+        output += "Token " + i + "<br>";
+    }
+    document.getElementById("busOutput").innerHTML = output;
+}
+
+function calculateDiscount() {
+    let bill = parseFloat(document.getElementById("bill").value);
+    let discount = (bill < 1000) ? bill * 0.10 : bill * 0.20;
+    let finalPrice = bill - discount;
+
+    document.getElementById("discountOutput").innerHTML =
+        "Discount: " + discount + "<br>Final Price: " + finalPrice;
+}
+
+function checkAttendance() {
+    let record = document.getElementById("attendance").value.toUpperCase();
+    let present = 0, absent = 0;
+
+    for (let i = 0; i < record.length; i++) {
+        if (record[i] === 'P') present++;
+        else if (record[i] === 'A') absent++;
+    }
+
+    document.getElementById("attendanceOutput").innerHTML =
+        "Present = " + present + "<br>Absent = " + absent;
+}
+
+function waterTank() {
+    let capacity = parseInt(document.getElementById("capacity").value);
+    let dailyUsage = parseInt(document.getElementById("dailyUsage").value);
+
+    let days = Math.floor(capacity / dailyUsage);
+    let remainder = capacity % dailyUsage;
+
+    document.getElementById("waterOutput").innerHTML =
+        "Lasts for " + days + " days<br>Leftover water: " + remainder + " liters";
+}
+
+function multiplication() {
+    let number = parseInt(document.getElementById("number").value);
+    let output = "";
+
+    for (let i = 1; i <= 10; i++) {
+        output += number + " x " + i + " = " + (number * i) + "<br>";
+    }
+
+    document.getElementById("multiOutput").innerHTML = output;
+}
+
+</script>
+
+</body>
+</html>
